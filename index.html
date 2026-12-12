@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a30">
+    <meta name="description" content="A private, practical digital safety companion that works online and offline.">
+    <title>Sentra — Personal Cyber Safety</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendor/jsQR.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" data-go="dashboard" aria-label="Sentra home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">sentra<span>.</span><small>PERSONAL CYBER SAFETY</small></span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="primary-nav">
+          <button class="nav-item active" data-view="dashboard" aria-current="page"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="link-check"><span class="nav-icon">⌁</span>Link check</button>
+          <button class="nav-item" data-view="password-lab"><span class="nav-icon">◇</span>Password lab</button>
+          <button class="nav-item" data-view="qr-check"><span class="nav-icon">▦</span>QR safety</button>
+          <button class="nav-item" data-view="incidents"><span class="nav-icon">◷</span>Incident notes</button>
+          <button class="nav-item" data-view="learn"><span class="nav-icon">▤</span>Learn & connect</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true">✳</span>
+            <div><strong>Private by design</strong><p>Your checks stay on this device.</p></div>
+          </div>
+          <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+          <div class="sidebar-footer"><span class="status-dot"></span><span id="connection-label">Checking connection…</span></div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">S</span><strong>sentra<span>.</span></strong></div>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span aria-hidden="true">●</span> <span id="network-status">Local mode</span></span>
+            <button class="avatar-button" data-view="settings" aria-label="Open settings">S</button>
+          </div>
+        </header>
+
+        <main id="main-content">
+          <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow" id="today-label">YOUR DIGITAL SAFETY, SIMPLIFIED</p>
+                <h1 id="dashboard-title">A safer day starts here.</h1>
+                <p class="lead">Small, practical steps make a meaningful difference. Pick up where you left off.</p>
+              </div>
+              <button class="button button-primary" data-go="link-check"><span aria-hidden="true">⌁</span> Check a link</button>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-copy">
+                <span class="hero-kicker"><span class="pulse-dot"></span> YOUR PERSONAL SAFETY SPACE</span>
+                <h2>Confidence, not complexity.</h2>
+                <p>Check suspicious links, strengthen your passwords, and know what to do if something feels wrong — all in one calm, private place.</p>
+                <button class="button button-light" data-go="learn">Explore your safety guide <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="shield"><span>✓</span></div><div class="spark spark-one">✦</div><div class="spark spark-two">+</div>
+                <div class="hero-chip">YOUR DATA STAYS YOURS</div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <div><p class="eyebrow">YOUR TOOLKIT</p><h2>Ready when you are</h2></div>
+              <span class="muted small">No account needed</span>
+            </div>
+            <div class="tool-grid">
+              <button class="tool-card" data-go="link-check">
+                <span class="tool-icon icon-lilac">↗</span><span class="tool-arrow">↗</span>
+                <strong>Check a link</strong><span>Spot common warning signs before you open a URL.</span>
+                <span class="tool-meta">PRIVATE · ON-DEVICE</span>
+              </button>
+              <button class="tool-card" data-go="password-lab">
+                <span class="tool-icon icon-mint">⌑</span><span class="tool-arrow">↗</span>
+                <strong>Password lab</strong><span>Check a passphrase or generate a stronger one.</span>
+                <span class="tool-meta">NOT SAVED · ON-DEVICE</span>
+              </button>
+              <button class="tool-card" data-go="qr-check">
+                <span class="tool-icon icon-amber">▦</span><span class="tool-arrow">↗</span>
+                <strong>QR safety</strong><span>Preview a QR code destination before visiting.</span>
+                <span class="tool-meta">CAMERA ONLY ON REQUEST</span>
+              </button>
+              <button class="tool-card" data-go="incidents">
+                <span class="tool-icon icon-blue">◷</span><span class="tool-arrow">↗</span>
+                <strong>Incident notes</strong><span>Keep a private timeline and a calm next-step list.</span>
+                <span class="tool-meta">STORED ON THIS DEVICE</span>
+              </button>
+            </div>
+            <div class="bottom-grid">
+              <article class="panel assistant-panel">
+                <div class="panel-heading"><div><span class="assistant-avatar">✳</span><div class="heading-copy"><p class="eyebrow">SENTRA GUIDE</p><h3>Your safety companion</h3></div></div><span class="available-pill">READY</span></div>
+                <div class="assistant-intro"><p>Ask a practical question. I can help with phishing, account security, or what to do next. Replies are built in and work offline.</p></div>
+                <div class="assistant-reply" id="assistant-reply" aria-live="polite">Hi there! What would you like help with today?</div>
+                <form id="assistant-form" class="assistant-form">
+                  <label class="sr-only" for="assistant-input">Ask Sentra a question</label>
+                  <input id="assistant-input" type="text" maxlength="240" placeholder="e.g. I clicked a suspicious link…" autocomplete="off">
+                  <button class="icon-button voice-button" id="voice-button" type="button" aria-label="Ask using your voice" title="Voice input uses your browser's speech service where supported">♩</button>
+                  <button class="send-button" type="submit" aria-label="Send question">↑</button>
+                </form>
+                <p class="privacy-microcopy">Voice recognition may send audio to your browser provider. <button class="text-button" data-go="settings">Learn more</button></p>
+              </article>
+              <article class="panel checklist-panel">
+                <div class="panel-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h3>Three useful habits</h3></div><span class="mini-mark">✳</span></div>
+                <ul class="habit-list">
+                  <li><span class="habit-check">✓</span><span><strong>Use unique passwords</strong><small>A password manager makes this easier.</small></span></li>
+                  <li><span class="habit-check">✓</span><span><strong>Turn on multi-factor sign-in</strong><small>Start with your email and banking.</small></span></li>
+                  <li><span class="habit-check">✓</span><span><strong>Pause before you tap</strong><small>Verify unexpected requests another way.</small></span></li>
+                </ul>
+                <button class="text-link" data-go="learn">See the beginner's guide <span aria-hidden="true">→</span></button>
+              </article>
+            </div>
+            <p class="disclaimer">Sentra offers educational, on-device checks — not a substitute for professional security advice or a guarantee that a link, account, or device is safe.</p>
+          </section>
+
+          <section class="view" id="view-link-check" aria-labelledby="link-title" hidden>
+            <div class="page-intro"><p class="eyebrow">LINK CHECK</p><h1 id="link-title">Pause before you open.</h1><p class="lead">Look for common signs of a suspicious URL. The check runs on this device and does not visit the link.</p></div>
+            <div class="content-narrow">
+              <article class="panel form-panel">
+                <label class="field-label" for="url-input">Paste a link you'd like to review</label>
+                <form id="url-form" class="input-action"><input id="url-input" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-label="Link to review"><button class="button button-primary" type="submit">Review link <span aria-hidden="true">→</span></button></form>
+                <p class="field-help">Don't open it first. You can paste a link without visiting it.</p>
+                <div id="url-result" class="result-box" aria-live="polite" hidden></div>
+              </article>
+              <article class="info-panel">
+                <span class="info-icon">✳</span><div><h3>A quick check is only a first look</h3><p>Scammers can use legitimate websites and compromised accounts. If a message asks you to sign in, pay, or share a code, go to the service using its official app or a saved bookmark instead.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-password-lab" aria-labelledby="password-title" hidden>
+            <div class="page-intro"><p class="eyebrow">PASSWORD LAB</p><h1 id="password-title">Make every sign-in stronger.</h1><p class="lead">Check a passphrase privately, or create a random one on this device.</p></div>
+            <div class="content-narrow">
+              <article class="panel form-panel">
+                <label class="field-label" for="password-input">Try a password or passphrase</label>
+                <div class="password-entry"><input id="password-input" type="password" maxlength="256" autocomplete="new-password" placeholder="Type here — it will not be saved"><button id="toggle-password" class="text-button" type="button">Show</button></div>
+                <div class="strength-meter" aria-label="Strength estimate"><span id="strength-meter-fill"></span></div>
+                <div class="strength-row"><strong id="strength-label">Not checked</strong><span id="strength-hint">Your input stays in this page's memory only.</span></div>
+                <div class="divider"></div>
+                <div class="generator-row"><div><h3>Need a fresh one?</h3><p>Randomly generated in your browser. Save it in a password manager.</p></div><button class="button button-secondary" id="generate-password">Generate password <span aria-hidden="true">✳</span></button></div>
+                <div id="generated-password-wrap" class="generated-wrap" hidden><label class="field-label" for="generated-password">Your new password</label><div class="password-entry"><input id="generated-password" type="text" readonly><button id="copy-password" class="text-button" type="button">Copy</button></div><p id="copy-status" class="field-help" aria-live="polite"></p></div>
+              </article>
+              <article class="info-panel"><span class="info-icon">⌑</span><div><h3>Long, unique, and stored safely</h3><p>Use a different password for every account. A reputable password manager can create and remember them. Turn on multi-factor authentication wherever it's available.</p></div></article>
+              <p class="disclaimer">The strength estimate is a simple educational guide, not a breach check or a guarantee. Never enter a password you cannot safely reveal in this browser.</p>
+            </div>
+          </section>
+
+          <section class="view" id="view-qr-check" aria-labelledby="qr-title" hidden>
+            <div class="page-intro"><p class="eyebrow">QR SAFETY</p><h1 id="qr-title">See where a QR code leads.</h1><p class="lead">Scan only when you choose. Sentra previews the destination and never opens it automatically.</p></div>
+            <div class="content-narrow">
+              <article class="panel camera-panel">
+                <div class="camera-frame" id="camera-frame"><div class="camera-placeholder" id="camera-placeholder"><span class="camera-symbol">▦</span><strong>Your camera stays off until you ask</strong><p>We'll use it only to read a QR code, then show you the decoded link.</p></div><video id="camera-video" playsinline muted hidden></video><div class="scan-line" aria-hidden="true"></div></div>
+                <div class="camera-controls"><button class="button button-primary" id="start-camera">Allow camera & scan</button><button class="button button-secondary" id="stop-camera" hidden>Stop camera</button></div>
+                <p class="field-help center-text">Camera access requires your permission and a secure connection (HTTPS or localhost). QR decoding runs on this device; no image is recorded or uploaded.</p>
+                <div id="qr-result" class="result-box" aria-live="polite" hidden></div>
+              </article>
+              <article class="info-panel"><span class="info-icon">↗</span><div><h3>Prefer not to use your camera?</h3><p>Use the link checker to review a web address you can read. If camera access is unavailable, use a trusted QR reader and paste its decoded URL here before visiting.</p><button class="text-link" data-go="link-check">Open link checker <span aria-hidden="true">→</span></button></div></article>
+            </div>
+          </section>
+
+          <section class="view" id="view-incidents" aria-labelledby="incident-title" hidden>
+            <div class="page-intro"><p class="eyebrow">INCIDENT NOTES</p><h1 id="incident-title">Take the next right step.</h1><p class="lead">If something happened, a clear timeline can help. These notes stay in this browser on this device.</p></div>
+            <div class="content-narrow">
+              <div class="urgent-callout"><span class="urgent-icon">!</span><p><strong>In immediate danger or money at risk?</strong> Contact local emergency services or your bank using a trusted number. Don't wait for this tool.</p></div>
+              <article class="panel form-panel">
+                <form id="incident-form">
+                  <div class="form-grid"><div><label class="field-label" for="incident-type">What happened?</label><select id="incident-type"><option>Suspicious message or link</option><option>Account may be compromised</option><option>Lost or stolen device</option><option>Possible financial scam</option><option>Other concern</option></select></div><div><label class="field-label" for="incident-date">When did you notice?</label><input id="incident-date" type="date"></div></div>
+                  <label class="field-label" for="incident-notes">Notes (optional)</label><textarea id="incident-notes" maxlength="1200" rows="4" placeholder="What did you notice? Avoid putting passwords, payment details, or recovery codes here."></textarea>
+                  <div class="form-footer"><span class="field-help">Notes are stored only in this browser. Don't include secrets.</span><button class="button button-primary" type="submit">Save note <span aria-hidden="true">→</span></button></div>
+                </form>
+              </article>
+              <article class="panel next-steps-panel"><p class="eyebrow">CALM, PRACTICAL NEXT STEPS</p><ul class="next-steps"><li><span>1</span><p><strong>Secure your email first.</strong> Change its password from the official app/site and sign out other sessions.</p></li><li><span>2</span><p><strong>Contact affected services.</strong> Use a trusted number or the official website, not a link in the message.</p></li><li><span>3</span><p><strong>Preserve evidence.</strong> Keep message details and dates; don't forward suspicious links to others.</p></li></ul></article>
+              <div class="saved-heading"><div><p class="eyebrow">ON THIS DEVICE</p><h2>Saved notes</h2></div><button id="clear-incidents" class="text-button danger-text" type="button">Clear all</button></div>
+              <div id="incident-list" class="incident-list"></div>
+            </div>
+          </section>
+
+          <section class="view" id="view-learn" aria-labelledby="learn-title" hidden>
+            <div class="page-intro"><p class="eyebrow">LEARN & CONNECT</p><h1 id="learn-title">Good security is a practice.</h1><p class="lead">Plain-language basics and trusted places to continue learning. External links open only when you choose.</p></div>
+            <div class="learning-grid">
+              <article class="learn-card learn-feature"><span class="learn-number">01 / START HERE</span><div class="learn-illustration">✳</div><h2>Four habits that matter</h2><p>Unique passwords, multi-factor authentication, updates, and a pause before unexpected requests. Start small and build consistency.</p><ul><li>Use a password manager</li><li>Protect your primary email</li><li>Keep devices and apps updated</li><li>Verify requests through a second channel</li></ul></article>
+              <article class="learn-card"><span class="learn-number">02 / PHISHING</span><span class="learn-card-icon">⌁</span><h2>Spot the pressure</h2><p>Unexpected urgency, requests for codes, mismatched web addresses, and unusual payment methods are reasons to stop and verify.</p><button class="text-link" data-go="link-check">Try a link check <span>→</span></button></article>
+              <article class="learn-card"><span class="learn-number">03 / YOUR ACCOUNTS</span><span class="learn-card-icon">◇</span><h2>Lock down sign-ins</h2><p>Turn on multi-factor authentication, prefer passkeys or an authenticator app when available, and review active sessions.</p><a class="text-link external-link" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA Secure Our World ↗</a></article>
+              <article class="learn-card"><span class="learn-number">04 / KEEP LEARNING</span><span class="learn-card-icon">▷</span><h2>Find a video or guide</h2><p>Open a YouTube search for beginner-friendly cyber safety resources, or visit reputable public guidance.</p><a class="text-link external-link" href="https://www.youtube.com/results?search_query=cybersecurity+basics+for+beginners" target="_blank" rel="noopener noreferrer">Search YouTube ↗</a><a class="text-link external-link" href="https://consumer.ftc.gov/identity-theft-and-online-security" target="_blank" rel="noopener noreferrer">FTC online security ↗</a></article>
+            </div>
+            <div class="info-panel learning-note"><span class="info-icon">↗</span><div><h3>About external services</h3><p>These are ordinary links, not account connections. Signing into YouTube or another service does not connect it to Sentra. A secure OAuth integration would need a backend, provider registration, and a clear permission flow.</p></div></div>
+          </section>
+
+          <section class="view" id="view-settings" aria-labelledby="settings-title" hidden>
+            <div class="page-intro"><p class="eyebrow">YOUR PREFERENCES</p><h1 id="settings-title">Your privacy, your choice.</h1><p class="lead">See what this prototype stores and how browser permissions work.</p></div>
+            <div class="content-narrow">
+              <article class="panel settings-panel">
+                <div class="setting-row"><div><h3>Local data</h3><p>Incident notes and preferences are kept in this browser's local storage. Link and password checks are not saved.</p></div><span class="setting-tag">ON THIS DEVICE</span></div>
+                <div class="setting-row"><div><h3>Microphone / voice</h3><p>Voice input is optional. Speech recognition support varies, and a browser provider may process audio. You can use text instead.</p></div><span class="setting-tag">ONLY ON REQUEST</span></div>
+                <div class="setting-row"><div><h3>Camera</h3><p>QR scanning asks for camera permission only after you press the scan button. Video is not recorded or uploaded by this app.</p></div><span class="setting-tag">ONLY ON REQUEST</span></div>
+                <div class="setting-row"><div><h3>Offline availability</h3><p>When served over HTTPS or localhost, this app can cache its interface for offline use. Browser speech and external websites may still need internet.</p></div><span class="setting-tag" id="offline-setting">CHECKING</span></div>
+                <div class="setting-row"><div><h3>External links</h3><p>YouTube, CISA, and FTC links open in a new tab when selected. No credentials or API keys are stored in this app.</p></div><span class="setting-tag">USER CONTROLLED</span></div>
+                <div class="settings-danger"><div><h3>Clear this device's notes</h3><p>Delete Sentra incident notes saved in this browser. This cannot be undone.</p></div><button id="clear-all-data" class="button button-danger" type="button">Clear local notes</button></div>
+              </article>
+              <div class="info-panel"><span class="info-icon">ⓘ</span><div><h3>Prototype, not a security service</h3><p>This static, browser-only version has no account system, backend, cloud sync, threat-intelligence feed, or emergency monitoring. Do not rely on it to detect every threat or respond to an incident.</p></div></div>
+            </div>
+          </section>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

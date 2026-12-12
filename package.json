@@ -1,0 +1,9 @@
+{
+  "name": "sentra-personal-cyber-safety",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser-first personal cybersecurity safety portal",
+  "dependencies": {
+    "jsqr": "1.4.0"
+  }
+}

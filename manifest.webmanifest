@@ -1,0 +1,17 @@
+{
+  "name": "Sentra — Personal Cyber Safety",
+  "short_name": "Sentra",
+  "description": "A private, practical digital safety companion.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#101a30",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
